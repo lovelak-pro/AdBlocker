@@ -1,28 +1,42 @@
 {
   "manifest_version": 3,
   "name": "Ad Blocker",
-  "version": "1.0",
-  "description": "Modify the current URL and refresh the page",
-  "permissions": ["tabs", "activeTab"],
+  "version": "2.0.0",
+  "description": "Block ads on all websites including YouTube. Fast, efficient, and privacy-focused ad blocking.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
   "action": {
     "default_popup": "popup.html"
   },
   "host_permissions": ["<all_urls>"],
-  "web_accessible_resources": [
-    {
-      "resources": ["popup.js"],
-      "matches": ["<all_urls>"]
-    }
-  ],
   "icons": {
     "16": "assets/icons8-adblock-16.png",
     "32": "assets/icons8-adblock-3d-fluency-32.png",
     "96": "assets/icons8-adblock-3d-fluency-96.png"
   },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["*://*.youtube.com/watch*"],
-      "js": ["content.js"]
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
     }
-  ]
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
 }

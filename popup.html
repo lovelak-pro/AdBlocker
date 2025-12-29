@@ -3,110 +3,379 @@
   <head>
     <title>Ad Blocker</title>
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
       :root {
-        --bg-color: white;
-        --text-color: black;
-        --button-gb: #37e1ff;
-        --button-hover: #37e1ff;
+        --bg-color: #ffffff;
+        --bg-gradient-start: #f8f9fa;
+        --bg-gradient-end: #ffffff;
+        --text-color: #1a1a1a;
+        --text-secondary: #6c757d;
+        --button-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --button-primary-hover: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        --button-text: white;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+        --border-radius: 12px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
+      
       .dark-mode {
-        --bg-color: #414040;
-        --text-color: white;
-        --button-gb: #727272;
-        --button-hover: #d6d6d6;
-        --text-hover: black;
+        --bg-color: #1e1e2e;
+        --bg-gradient-start: #2d2d44;
+        --bg-gradient-end: #1e1e2e;
+        --text-color: #e4e4e7;
+        --text-secondary: #a1a1aa;
+        --button-primary: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+        --button-primary-hover: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+        --button-text: white;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
       }
+      
       body {
-        background-color: var(--bg-color);
+        background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
         width: 200px;
-        height: 250px;
+        min-height: 280px;
         text-align: center;
         position: relative;
+        padding: 8px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        overflow: hidden;
       }
+      
       .header {
-        padding: 10px 0 0 0;
-        font-size: 30px;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        font-weight: bolder;
+        padding: 18px 0 10px 0;
+        font-size: 26px;
+        font-weight: 700;
         color: var(--text-color);
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, var(--text-color) 0%, var(--text-secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
       }
+      
       button {
         border: none;
-        border-radius: 30px;
-        width: 170px;
-        padding: 20px;
-        margin: 15px;
-        transition: 0.3s;
-        background-color: var(--button-gb);
-        color: var(--text-color);
-        box-shadow: 0 0 5px #525252;
-      }
-      button:hover {
-        background-color: var(--button-hover);
-        box-shadow: 0 0 20px var(--button-hover);
-        color: var(--text-hover);
+        border-radius: var(--border-radius);
+        width: 180px;
+        padding: 14px 20px;
+        margin: 12px auto;
+        transition: var(--transition);
+        background: var(--button-primary);
+        color: var(--button-text);
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        letter-spacing: 0.3px;
       }
+      
+      button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+      
+      button:hover::before {
+        left: 100%;
+      }
+      
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        background: var(--button-primary-hover);
+      }
+      
+      button:active {
+        transform: translateY(0);
+        box-shadow: var(--shadow-sm);
+      }
+      
       .crid {
         cursor: default;
         position: absolute;
-        font-size: 15px;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        color: var(--text-color);
-        bottom: 0;
-        left: 20%;
+        font-size: 11px;
+        color: var(--text-secondary);
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: 400;
       }
+      
       .crid a {
-        color: #1db2f7;
+        color: #667eea;
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
       }
+      
+      .crid a:hover {
+        color: #764ba2;
+        text-decoration: underline;
+      }
+      
       .whats-new {
         position: absolute;
-        width: 13px;
-        height: 30px;
-        top: -45px;
-        right: 0;
-        font-size: 20px;
-        border: 1px solid #ccc;
-        padding: 0px 10px;
-        border-radius: 50%;
-        overflow: hidden;
-        transition: 0.2s ease-in-out;
+        top: 4px;
+        right: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        background: var(--button-primary);
+        color: var(--button-text);
+        padding: 4px 8px;
+        border-radius: 8px;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        cursor: pointer;
+        opacity: 0.9;
       }
+      
       .whats-new:hover {
-        top: -40px;
-        padding-top: 5px;
-        font-size: 15px;
-        cursor: pointer;
-        box-shadow: 0 0 5px var(--text-hover);
-        background-color: var(--bg-color);
-        border-radius: 5px;
-        width: 110px;
-        height: 25px;
-        color: var(--text-color);
+        opacity: 1;
+        transform: scale(1.05);
+        box-shadow: var(--shadow-md);
       }
-      i {
+      
+      #mode {
         position: absolute;
-        border: 1px var(--text-color) solid;
+        top: 4px;
+        left: 4px;
+        font-style: normal;
+        font-size: 10px;
+        font-weight: 600;
+        background: var(--bg-color);
+        border: 2px solid var(--text-secondary);
         color: var(--text-color);
-        border-radius: 15px;
-        padding: 3px;
-        top: -15px;
-        left: 3px;
-      }
-      i:hover {
+        border-radius: 12px;
+        padding: 4px 10px;
+        transition: var(--transition);
         cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+      
+      #mode:hover {
+        border-color: var(--text-color);
+        transform: scale(1.05);
+        box-shadow: var(--shadow-md);
+      }
+      
+      .dark-mode #mode {
+        border-color: #7c3aed;
+      }
+      
+      .dark-mode #mode:hover {
+        border-color: #a78bfa;
+        box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+      }
+      
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+      }
+      
+      button:disabled:hover {
+        transform: none;
+        box-shadow: var(--shadow-sm);
+        background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+      }
+      
+      button:disabled::before {
+        display: none;
+      }
+      
+      .status-message {
+        font-size: 11px;
+        color: var(--text-color);
+        margin: 6px 0;
+        min-height: 14px;
+        font-weight: 500;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: transparent;
+        transition: var(--transition);
+      }
+      
+      .status-message.success {
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
+      }
+      
+      .status-message.error {
+        color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+      }
+      
+      .video-time {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin: 4px 0 8px 0;
+        font-weight: 500;
+        padding: 4px 8px;
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 6px;
+        display: inline-block;
+      }
+      
+      .not-youtube {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin: 8px;
+        font-weight: 500;
+        padding: 6px 10px;
+        background: rgba(156, 163, 175, 0.1);
+        border-radius: 6px;
+      }
+      
+      .loading {
+        opacity: 0.7;
+        pointer-events: none;
+        position: relative;
+      }
+      
+      .loading::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 50%;
+        left: 50%;
+        margin-left: -8px;
+        margin-top: -8px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      .stats {
+        margin: 8px 0;
+        padding: 8px;
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 8px;
+      }
+      
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      
+      .stat-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-color);
+        background: var(--button-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .toggle-section {
+        margin: 10px 0;
+        padding: 8px;
+      }
+      
+      .toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        user-select: none;
+      }
+      
+      .toggle-label input[type="checkbox"] {
+        display: none;
+      }
+      
+      .toggle-slider {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        background: #ccc;
+        border-radius: 24px;
+        transition: var(--transition);
+      }
+      
+      .toggle-slider::before {
+        content: '';
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: white;
+        top: 3px;
+        left: 3px;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+      }
+      
+      .toggle-label input[type="checkbox"]:checked + .toggle-slider {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      
+      .toggle-label input[type="checkbox"]:checked + .toggle-slider::before {
+        transform: translateX(20px);
+      }
+      
+      .toggle-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-color);
       }
     </style>
   </head>
   <body>
-    <i id="mode">Light</i>
-    <p class="whats-new">&Xi; Version 0.1.2</p>
+    <span id="mode">Light</span>
+    <span class="whats-new">v2.0.0</span>
     <p class="header">Ad Blocker</p>
-    <button id="modify-url">Remove Ad</button>
+    <div id="stats" class="stats">
+      <div class="stat-item">
+        <span class="stat-label">Blocked</span>
+        <span id="blocked-count" class="stat-value">0</span>
+      </div>
+    </div>
+    <div id="toggle-section" class="toggle-section">
+      <label class="toggle-label">
+        <input type="checkbox" id="ad-blocking-toggle" checked>
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">Ad Blocking</span>
+      </label>
+    </div>
+    <div id="video-time" class="video-time" style="display: none;"></div>
+    <div id="not-youtube" class="not-youtube" style="display: none;"></div>
+    <button id="modify-url" style="display: none;">Remove YouTube Ad</button>
+    <div id="status-message" class="status-message"></div>
     <p class="crid">
       Made By <a href="http://lovelak.rf.gd" target="_blank">Lovelak</a>
     </p>
-    <br />
 
     <script src="popup.js"></script>
   </body>
